@@ -35,6 +35,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 14,
+      "bike": 42,
+      "beltline": 58
+    },
     "membership": "No"
   },
   {
@@ -74,6 +79,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 15,
+      "bike": 41,
+      "beltline": 58
+    },
     "membership": "No"
   },
   {
@@ -114,6 +124,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "Best (and cheapest) drink is a decaf kona bear!",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 36,
+      "beltline": 54
+    },
     "membership": "No"
   },
   {
@@ -156,6 +171,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 39,
+      "beltline": 39
+    },
     "membership": "No"
   },
   {
@@ -195,6 +215,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 27,
+      "beltline": 46
+    },
     "membership": "No"
   },
   {
@@ -232,6 +257,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 15,
+      "bike": 38,
+      "beltline": null
+    },
     "membership": "No"
   },
   {
@@ -266,6 +296,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 5,
+      "bike": 9,
+      "beltline": null
+    },
     "membership": "No"
   },
   {
@@ -300,6 +335,11 @@ const SHOPS = [
     "bike": null,
     "notes": "Sassy's Café is open to everyone. Coworking takes a day pass, or comes with some café purchases.",
     "photo": null,
+    "minutes": {
+      "drive": 8,
+      "bike": 14,
+      "beltline": null
+    },
     "membership": "No"
   },
   {
@@ -339,6 +379,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 5,
+      "bike": 9,
+      "beltline": null
+    },
     "membership": "No"
   },
   {
@@ -373,6 +418,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 31,
+      "beltline": 38
+    },
     "membership": "No"
   },
   {
@@ -407,6 +457,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 35,
+      "beltline": 53
+    },
     "membership": "No"
   },
   {
@@ -448,6 +503,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 35,
+      "beltline": 35
+    },
     "membership": "No"
   },
   {
@@ -485,6 +545,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 37,
+      "beltline": 55
+    },
     "membership": "No"
   },
   {
@@ -521,6 +586,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 28,
+      "beltline": 28
+    },
     "membership": "No"
   },
   {
@@ -555,6 +625,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 34,
+      "beltline": 64
+    },
     "membership": "No"
   },
   {
@@ -589,6 +664,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 32,
+      "beltline": 63
+    },
     "membership": "No"
   },
   {
@@ -627,6 +707,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 33,
+      "beltline": 63
+    },
     "membership": "No"
   },
   {
@@ -661,6 +746,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 32,
+      "beltline": 47
+    },
     "membership": "No"
   },
   {
@@ -697,6 +787,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 39,
+      "beltline": 39
+    },
     "membership": "No"
   },
   {
@@ -731,6 +826,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 30,
+      "beltline": 63
+    },
     "membership": "No"
   },
   {
@@ -765,6 +865,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 34,
+      "beltline": 65
+    },
     "membership": "No"
   },
   {
@@ -805,6 +910,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 25,
+      "beltline": 49
+    },
     "membership": "No"
   },
   {
@@ -843,6 +953,11 @@ const SHOPS = [
     "bike": "On streets",
     "notes": "Best bakery in town!! The best spot is the window table.",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 19,
+      "beltline": 31
+    },
     "membership": "No"
   },
   {
@@ -877,6 +992,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 31,
+      "beltline": 64
+    },
     "membership": "No"
   },
   {
@@ -917,6 +1037,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 16,
+      "bike": 51,
+      "beltline": 59
+    },
     "membership": "No"
   },
   {
@@ -957,6 +1082,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 19,
+      "bike": 57,
+      "beltline": 73
+    },
     "membership": "No"
   },
   {
@@ -996,6 +1126,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 32,
+      "beltline": 40
+    },
     "membership": "No"
   },
   {
@@ -1030,6 +1165,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 14,
+      "bike": 49,
+      "beltline": 57
+    },
     "membership": "No"
   },
   {
@@ -1066,6 +1206,11 @@ const SHOPS = [
     "bike": "Not realistic",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 27,
+      "beltline": 48
+    },
     "membership": "No"
   },
   {
@@ -1100,6 +1245,11 @@ const SHOPS = [
     "bike": "On streets",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 4,
+      "bike": 7,
+      "beltline": null
+    },
     "membership": "No"
   },
   {
@@ -1134,6 +1284,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 33,
+      "beltline": 61
+    },
     "membership": "No"
   },
   {
@@ -1168,6 +1323,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 37,
+      "beltline": 65
+    },
     "membership": "No"
   },
   {
@@ -1202,6 +1362,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 11,
+      "bike": 29,
+      "beltline": 39
+    },
     "membership": "No"
   },
   {
@@ -1241,6 +1406,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 14,
+      "bike": 31,
+      "beltline": 44
+    },
     "membership": "No"
   },
   {
@@ -1275,6 +1445,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 9,
+      "bike": 13,
+      "beltline": null
+    },
     "membership": "Yes"
   },
   {
@@ -1309,6 +1484,11 @@ const SHOPS = [
     "bike": null,
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 10,
+      "bike": 27,
+      "beltline": 45
+    },
     "membership": "Yes"
   },
   {
@@ -1347,6 +1527,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "NO WIFI, can use laptops at bar height counters.",
     "photo": null,
+    "minutes": {
+      "drive": 13,
+      "bike": 32,
+      "beltline": 45
+    },
     "membership": "No"
   },
   {
@@ -1387,6 +1572,11 @@ const SHOPS = [
     "bike": "On Beltline",
     "notes": "",
     "photo": null,
+    "minutes": {
+      "drive": 6,
+      "bike": 10,
+      "beltline": null
+    },
     "membership": "No"
   }
 ];

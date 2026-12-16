@@ -116,10 +116,13 @@ function summaryHtml(shop) {
     ${shop.notes ? `<p>${escapeHtml(shop.notes)}</p>` : ""}`;
 }
 
-// The distance and fields, under the same headings as the filters.
+// The distance, travel times and fields, under the same headings as the filters.
 function rowsHtml(shop) {
+  const { drive, bike, beltline } = shop.minutes ?? {};
   const rows = [
     { label: "Distance from Westview", value: `${milesFromWestview(shop).toFixed(1)} mi` },
+    { label: "Driving time", value: drive ? `${drive} min` : "" },
+    { label: "Biking time", value: bikingTime(bike, beltline) },
   ].map((row) => ({ group: "Getting there", ...row }));
   for (const field of FIELDS) {
     if (["status", "neighborhood"].includes(field.key)) continue; // These are at the top.
@@ -131,6 +134,13 @@ function rowsHtml(shop) {
     rows.filter(({ group }) => group === name).map(({ label, value }) =>
       `<dt>${label}</dt><dd>${escapeHtml(value) || '<span class="soft">Unknown</span>'}</dd>`).join("")
   }</dl>`).join("");
+}
+
+// "bike" is the quickest route. "beltline" stays mostly on the Beltline, and may be the same route.
+function bikingTime(bike, beltline) {
+  if (!bike) return "";
+  if (!beltline) return `${bike} min`;
+  return bike === beltline ? `${bike} min, mostly on the Beltline` : `${bike} min, or ${beltline} min mostly on the Beltline`;
 }
 
 // --- Distance and hours ---
