@@ -41,7 +41,7 @@ const markers = new Map(SHOPS.map((shop) => [shop, createMarker(shop)]));
 
 function createMarker(shop) {
   const isFavorite = shop.status === FAVORITE;
-  const image = { [FAVORITE]: "cup-favorite" }[shop.status] ?? "cup";
+  const image = { [FAVORITE]: "cup-favorite", [TO_VISIT]: "cup-to-visit" }[shop.status] ?? "cup";
   const icon = L.divIcon({
     className: `pin ${statusClass(shop)}`,
     html: `<img src="images/${image}.svg" alt="">`,
@@ -56,6 +56,12 @@ function createMarker(shop) {
     })
     .bindTooltip(escapeHtml(shop.name), { permanent: true, direction: "bottom", className: "shop-label" });
 }
+
+// Pins are gray while their shop is closed.
+function updateClosedPins() {
+  for (const [shop, marker] of markers) marker.getElement()?.classList.toggle("closed-now", !isOpenNow(shop));
+}
+setInterval(updateClosedPins, 60_000); // Shops open and close while the page is up.
 
 // Name labels only fit once you zoom in. Before that, hover or tap a pin to see its name.
 map.on("zoomend", () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 15));
@@ -237,6 +243,7 @@ function render() {
     if (visible.includes(shop)) marker.addTo(map);
     else marker.remove();
   }
+  updateClosedPins();
 }
 
 function listItem(shop) {
@@ -261,3 +268,4 @@ render();
 
 // Runs last: the list must be on the page before the map's size is final.
 map.fitBounds(SHOPS.map((shop) => [shop.lat, shop.lng]), { padding: [50, 50], maxZoom: 15 });
+updateClosedPins(); // The pins only exist once the map has a position.
