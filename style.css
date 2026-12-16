@@ -1,0 +1,187 @@
+/* Watercolor first, with a soft nod to the old internet: windows, title bar, blue links. */
+
+:root {
+  --ink: #3d3a63;
+  --ink-soft: #655f80;
+  --paper: #fffaf0;
+  --line: #a9a5cc;
+  --title: #a9cfe0;
+  --highlight: #fbe7ae;
+  --link: #3a4cb8;
+  --wobbly: 10px 14px 9px 15px / 14px 9px 15px 10px; /* uneven, hand-drawn corners */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100dvh;
+  padding: 18px;
+  display: flex;
+  gap: 18px;
+  background: #fbf3e4 url("images/wash.svg") center / cover;
+  color: var(--ink);
+  font: 18px/1.3 "Patrick Hand", cursive;
+}
+
+/* --- Windows --- */
+
+/* The paint sits on ::before and ::after, so the brush effect never distorts the text. */
+.window { position: relative; isolation: isolate; padding: 10px; }
+.window::before,
+.title-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: url("#brush");
+}
+.window::before { background: var(--paper); border: 2px solid var(--line); }
+
+.title-bar {
+  position: relative;
+  margin: 0;
+  padding: 6px 14px;
+  font: 28px/1.2 "Caveat Brush", cursive;
+}
+.title-bar::before { background: linear-gradient(95deg, var(--title), #c3c0e6); }
+
+aside { width: 330px; display: flex; flex-direction: column; }
+.window-body { flex: 1; min-height: 0; padding: 12px 8px; overflow-y: auto; }
+.status-bar { margin: 0; padding: 6px 8px 0; border-top: 2px dotted var(--line); color: var(--ink-soft); }
+
+main { flex: 1; min-width: 0; min-height: 0; }
+main::after { /* A brushed paper edge painted over the map's straight sides. */
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 1000;
+  border: 10px solid var(--paper);
+  filter: url("#brush");
+  pointer-events: none;
+}
+#map {
+  height: 100%;
+  background: #efe3cf;
+  font: inherit;
+}
+
+/* --- Filters --- */
+
+summary { cursor: pointer; }
+#filter-panel > summary { font: 22px/1.3 "Caveat Brush", cursive; }
+
+#filters { display: grid; gap: 10px; padding: 6px 0 14px; }
+
+input[type="search"], select, button[type="reset"] {
+  width: 100%;
+  padding: 5px 8px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--wobbly);
+  color: inherit;
+  font: inherit;
+}
+button[type="reset"] { background: var(--highlight); cursor: pointer; }
+
+#field-filters h2 { margin: 14px 0 4px; font: 20px/1.3 "Caveat Brush", cursive; }
+#field-filters section > label { padding: 0 0 8px; }
+#field-filters details { padding: 4px 0; border-top: 2px dotted var(--line); }
+#field-filters summary span { color: var(--link); }
+#field-filters details label { display: block; padding: 2px 0 2px 18px; cursor: pointer; }
+#field-filters input { accent-color: var(--link); }
+
+/* --- Shop list --- */
+
+#list { margin: 0; padding: 0; list-style: none; }
+#list button {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-top: 2px dotted var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#list strong { color: var(--link); font-weight: normal; font-size: 20px; text-decoration: underline; }
+#list span { display: block; color: var(--ink-soft); }
+#list button:hover { background: var(--highlight); border-radius: var(--wobbly); }
+
+:focus-visible { outline: 2px solid var(--link); }
+
+/* --- Map (overrides Leaflet's styles) --- */
+
+.pin img { width: 40px; height: 40px; }
+/* Pins are smaller until you zoom in, so they overlap less. */
+.leaflet-container:not(.show-labels) .pin img { transform: scale(.7); transform-origin: bottom; }
+#list .favorite strong::after,
+#details.favorite h2::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  background: url("images/heart.svg") center / contain;
+  vertical-align: -4px;
+}
+.leaflet-container .pin.selected img { transform: scale(1.3); transform-origin: bottom; }
+#list .to-visit span::after { content: " (to visit)"; }
+
+.photo { display: block; width: 100%; height: 170px; margin-bottom: 6px; object-fit: cover; border-radius: var(--wobbly); }
+
+.shop-label {
+  display: none; /* Shown once zoomed in. See app.js. */
+  padding: 0 8px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--wobbly);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 17px;
+}
+.shop-label::before { display: none; }
+.show-labels .shop-label, .shop-label.selected { display: block; }
+.shop-label.selected { background: var(--highlight); z-index: 1; }
+
+/* --- Shop details --- */
+
+aside[hidden] { display: none; }
+#details .title-bar { display: flex; align-items: center; gap: 8px; padding-right: 6px; }
+#details h2 { flex: 1; margin: 0; font: 24px/1.2 "Caveat Brush", cursive; }
+#close-details { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+#details a { color: var(--link); }
+#details .soft, #details dt { color: var(--ink-soft); }
+#details .open { color: #2f7350; }
+#details .closed { color: #b03a52; }
+#details p { margin: 8px 0; padding: 4px 10px; background: var(--highlight); border-radius: var(--wobbly); }
+#details h3 { margin: 12px 0 2px; font: 19px/1.2 "Caveat Brush", cursive; }
+#details dl { display: grid; grid-template-columns: 2fr 3fr; margin: 0; }
+#details dt, #details dd { margin: 0; padding: 4px 0; border-top: 2px dotted var(--line); }
+#details dt { padding-right: 8px; }
+#details dd { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+.leaflet-container a { color: var(--link); text-decoration: underline; }
+.leaflet-container .leaflet-control-attribution { margin: 0 14px 12px 0; background: var(--paper); font-size: 13px; }
+.leaflet-container .leaflet-bar {
+  margin: 0 0 20px 20px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--wobbly);
+}
+.leaflet-container .leaflet-bar a { background: var(--paper); color: var(--ink); text-decoration: none; }
+
+/* Too narrow for three windows: the details take the list's place until you close them. */
+@media (max-width: 1000px) {
+  body:has(#details:not([hidden])) #shops { display: none; }
+  #details { order: -1; }
+}
+
+/* Phones: filters and list above, map below. */
+@media (max-width: 640px) {
+  body { flex-direction: column; padding: 10px; gap: 10px; }
+  aside { width: 100%; height: 45%; }
+  #details { height: 62%; }
+  .leaflet-container .leaflet-bar { margin-bottom: 38px; } /* Clears the credits. */
+}

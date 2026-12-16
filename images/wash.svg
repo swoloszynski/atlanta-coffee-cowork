@@ -1,0 +1,18 @@
+<!-- Page background: watercolor blobs. The filter roughens their edges and mottles the paint. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <filter id="paint" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="5" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="130" result="shape"/>
+    <feColorMatrix in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -.3" result="mottle"/>
+    <feComposite in="shape" in2="mottle" operator="in"/>
+  </filter>
+  <rect width="1200" height="800" fill="#fbf3e4"/>
+  <g filter="url(#paint)" opacity=".75">
+    <ellipse cx="120" cy="130" rx="300" ry="210" fill="#8cc5d6"/>
+    <ellipse cx="640" cy="40" rx="320" ry="150" fill="#f5b5a8"/>
+    <ellipse cx="1110" cy="190" rx="260" ry="240" fill="#f3cf7a"/>
+    <ellipse cx="150" cy="660" rx="290" ry="240" fill="#f0a3b4"/>
+    <ellipse cx="620" cy="760" rx="360" ry="160" fill="#a9cf9f"/>
+    <ellipse cx="1090" cy="690" rx="290" ry="220" fill="#a9a5dc"/>
+  </g>
+</svg>
