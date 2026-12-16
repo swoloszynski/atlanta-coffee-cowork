@@ -127,12 +127,12 @@ function rowsHtml(shop) {
   for (const field of FIELDS) {
     if (["status", "neighborhood"].includes(field.key)) continue; // These are at the top.
     const values = valuesOf(shop, field.key);
-    rows.push({ group: field.group, label: field.label, value: values.join(", ") });
+    rows.push({ group: field.group, label: field.label, value: values.join(", "), beans: beansHtml(field, values) });
   }
   const groups = [...new Set(rows.map(({ group }) => group))];
   return groups.map((name) => `<h3>${escapeHtml(name)}</h3><dl>${
-    rows.filter(({ group }) => group === name).map(({ label, value }) =>
-      `<dt>${label}</dt><dd>${escapeHtml(value) || '<span class="soft">Unknown</span>'}</dd>`).join("")
+    rows.filter(({ group }) => group === name).map(({ label, value, beans = "" }) =>
+      `<dt>${label}</dt><dd>${escapeHtml(value) || '<span class="soft">Unknown</span>'}${beans}</dd>`).join("")
   }</dl>`).join("");
 }
 
@@ -141,6 +141,14 @@ function bikingTime(bike, beltline) {
   if (!bike) return "";
   if (!beltline) return `${bike} min`;
   return bike === beltline ? `${bike} min, mostly on the Beltline` : `${bike} min, or ${beltline} min mostly on the Beltline`;
+}
+
+// Three coffee beans, filled in to show how good a value is. See "beans" in fields.js.
+function beansHtml({ options, beans }, values) {
+  if (!beans || values.length === 0) return "";
+  const score = Math.max(...values.map((value) => beans[options.indexOf(value)]));
+  const images = [1, 2, 3].map((n) => `<img src="images/bean.svg" alt="" ${n > score ? 'class="empty"' : ""}>`);
+  return `<span class="beans" role="img" aria-label="${score} out of 3" title="${score} out of 3">${images.join("")}</span>`;
 }
 
 // --- Distance and hours ---

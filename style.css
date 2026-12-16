@@ -161,6 +161,9 @@ aside[hidden] { display: none; }
 #details dt, #details dd { margin: 0; padding: 4px 0; border-top: 2px dotted var(--line); }
 #details dt { padding-right: 8px; }
 #details dd { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.beans { display: flex; flex: none; }
+.beans img { width: 16px; height: 16px; }
+.beans .empty { filter: grayscale(1); opacity: .25; }
 
 .leaflet-container a { color: var(--link); text-decoration: underline; }
 .leaflet-container .leaflet-control-attribution { margin: 0 14px 12px 0; background: var(--paper); font-size: 13px; }

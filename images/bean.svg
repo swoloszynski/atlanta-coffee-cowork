@@ -1,0 +1,11 @@
+<!-- One point of a rating in the shop details. The filter makes the edges wobble like brush strokes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="5"/>
+    <feDisplacementMap in="SourceGraphic" scale="5"/>
+  </filter>
+  <g filter="url(#brush)" stroke-linecap="round" transform="rotate(28 24 24)">
+    <ellipse cx="24" cy="24" rx="15" ry="20" fill="#a8694a" stroke="#4a2f35" stroke-width="3.5"/>
+    <path d="M25 6c-8 12 7 22-1 36" fill="none" stroke="#4a2f35" stroke-width="4"/>
+  </g>
+</svg>
