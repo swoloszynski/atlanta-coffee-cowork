@@ -256,11 +256,44 @@ aside[hidden] { display: none; }
   #details { order: -1; }
 }
 
-/* Phones: filters and list above, map below. */
+.handle { display: none; }
+
+/* Phones: the map fills the screen. The list and the details are panels you pull up over it. */
 @media (max-width: 640px) {
-  body { flex-direction: column; padding: 10px; gap: 10px; }
-  aside { width: 100%; height: 45%; }
-  #details { height: 62%; }
+  body { padding: 6px; }
+  #shops, #details { /* ids, so this wins over .window */
+    position: fixed;
+    left: 4px;
+    right: 4px;
+    bottom: 0;
+    z-index: 1;
+    width: auto;
+    padding-top: 0;
+    transition: height .25s ease;
+  }
+  #shops.dragging, #details.dragging { transition: none; }
+  aside[data-stop="peek"]:not(.dragging) .window-body { display: none; }
+  aside .title-bar { touch-action: none; }
+  .handle {
+    display: block;
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    touch-action: none;
+    cursor: grab;
+  }
+  .handle::after { /* the grip */
+    content: "";
+    display: block;
+    width: 44px;
+    height: 5px;
+    margin: 8px auto 0;
+    background: var(--line);
+    border-radius: 3px;
+  }
+  .leaflet-bottom { bottom: var(--covered, 0px); transition: bottom .25s ease; }
   #about { width: 100%; max-width: none; max-height: 80dvh; margin: auto 0 0; }
   #list-chips button { padding: 0 8px; font-size: 16px; }
   .leaflet-container .leaflet-bar { margin-bottom: 38px; } /* Clears the credits. */

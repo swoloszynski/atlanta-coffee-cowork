@@ -97,7 +97,7 @@ function createMarker(shop) {
   return L.marker([shop.lat, shop.lng], { icon, title: shop.name, alt: shop.name, zIndexOffset: restingZIndex, restingZIndex, favoriteZIndex: restingZIndex })
     .on("click", () => {
       openDetails(shop);
-      map.panInside([shop.lat, shop.lng], { padding: [60, 60] }); // In case the pane covered the pin.
+      revealPin(shop); // In case the pane covered the pin.
     })
     .bindTooltip(escapeHtml(shop.name), { permanent: true, direction: "bottom", className: "shop-label" });
 }
@@ -140,6 +140,7 @@ function openDetails(shop) {
   closeButton.focus();
 
   map.invalidateSize({ pan: false }); // The pane takes space from the map.
+  if (phone.matches) setPanel(details, "half");
   highlightPin(shop, true);
 }
 
@@ -148,6 +149,7 @@ function closeDetails() {
   highlightPin(selected, false);
   selected = null;
   details.hidden = true;
+  coveredHeight();
   map.invalidateSize({ pan: false });
   focusBefore?.focus({ preventScroll: true });
 }
@@ -168,6 +170,94 @@ about.addEventListener("click", (event) => {
   const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
   if (!inside) about.close();
 });
+
+// --- Phones: the map fills the screen, and the list and details are panels you pull up over it ---
+
+const phone = matchMedia("(max-width: 640px)");
+const shopsPanel = document.getElementById("shops");
+const visiblePanel = () => (details.hidden ? shopsPanel : details);
+
+// The heights a panel snaps to. "peek" shows just its title (and the shop count).
+function panelHeights(panel) {
+  const body = panel.querySelector(".window-body");
+  const before = [panel.style.height, body.style.display];
+  panel.style.height = "auto";
+  body.style.display = "none";
+  const peek = panel.offsetHeight;
+  [panel.style.height, body.style.display] = before;
+  return { peek, half: Math.round(innerHeight * .45), full: innerHeight - 50 };
+}
+
+function setPanel(panel, stop) {
+  panel.dataset.stop = stop;
+  panel.style.height = phone.matches ? `${panelHeights(panel)[stop]}px` : "";
+  coveredHeight();
+}
+
+// Lifts the zoom buttons and credits above the panel.
+function coveredHeight() {
+  const height = phone.matches ? parseFloat(visiblePanel().style.height) || 0 : 0;
+  document.body.style.setProperty("--covered", `${Math.min(height, innerHeight * .45)}px`);
+  return height;
+}
+
+// Moves the map so the pin isn't under the panel.
+function revealPin(shop) {
+  const bottom = phone.matches ? parseFloat(details.style.height) : 0;
+  map.panInside([shop.lat, shop.lng], { paddingTopLeft: [60, 60], paddingBottomRight: [60, bottom + 60] });
+}
+
+// Drag the handle or title bar to resize a panel. Tap the handle to step through the sizes.
+for (const panel of [shopsPanel, details]) {
+  const handle = panel.querySelector(".handle");
+  const grips = [handle, panel.querySelector(".title-bar")];
+  let start = null;
+  for (const grip of grips) {
+    grip.addEventListener("pointerdown", (event) => {
+      if (!phone.matches || (event.target.closest("button") && event.target !== handle)) return;
+      start = { y: event.clientY, height: panel.offsetHeight, moved: false };
+      grip.setPointerCapture(event.pointerId);
+      panel.classList.add("dragging");
+    });
+    grip.addEventListener("pointermove", (event) => {
+      if (!start) return;
+      const change = start.y - event.clientY;
+      if (Math.abs(change) > 6) start.moved = true;
+      const { peek, full } = panelHeights(panel);
+      panel.style.height = `${Math.min(full, Math.max(peek - 60, start.height + change))}px`;
+    });
+    grip.addEventListener("pointerup", () => {
+      if (!start) return;
+      panel.classList.remove("dragging");
+      const heights = panelHeights(panel);
+      const height = panel.offsetHeight;
+      const wasTap = !start.moved;
+      start = null;
+      if (wasTap) {
+        if (grips[0] !== handle) return;
+        const order = ["peek", "half", "full"];
+        return setPanel(panel, order[(order.indexOf(panel.dataset.stop) + 1) % 3]);
+      }
+      if (panel === details && height < heights.peek - 30) return closeDetails(); // Pulled down past its title.
+      const nearest = Object.keys(heights).reduce((a, b) => (Math.abs(heights[b] - height) < Math.abs(heights[a] - height) ? b : a));
+      setPanel(panel, nearest);
+    });
+    grip.addEventListener("pointercancel", () => { start = null; panel.classList.remove("dragging"); setPanel(panel, panel.dataset.stop); });
+  }
+}
+
+// Moving the map tucks the list away. Opening the filters gives them the whole screen.
+map.on("dragstart", () => {
+  if (phone.matches && details.hidden && shopsPanel.dataset.stop === "half") setPanel(shopsPanel, "peek");
+});
+document.getElementById("filter-panel").addEventListener("toggle", (event) => {
+  if (phone.matches && event.target.open) setPanel(shopsPanel, "full");
+});
+const resizePanels = () => { setPanel(shopsPanel, shopsPanel.dataset.stop); if (!details.hidden) setPanel(details, details.dataset.stop); };
+phone.addEventListener("change", resizePanels);
+window.addEventListener("resize", resizePanels);
+shopsPanel.dataset.stop = "half";
+details.dataset.stop = "half";
 
 // The selected pin is bigger, in front, and always shows its name.
 function highlightPin(shop, on) {
@@ -352,7 +442,8 @@ function listItem(shop) {
     ${note ? `<span class="note">${escapeHtml(note)}</span>` : ""}`;
   button.onclick = () => {
     openDetails(shop); // First, because it changes the map's size.
-    map.setView([shop.lat, shop.lng], 15);
+    map.setView([shop.lat, shop.lng], 15, { animate: false });
+    revealPin(shop);
   };
   item.append(button);
   return item;
@@ -370,5 +461,6 @@ render();
 
 // Runs last: the list must be on the page before the map's size is final.
 // Starts on the Beltline loop, where most shops are, so outliers like Hapeville don't pull the view away.
-map.fitBounds(BELTLINE.flat(), { padding: [20, 20] });
+setPanel(shopsPanel, "half");
+map.fitBounds(BELTLINE.flat(), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20 + coveredHeight()] });
 updatePins(); // The pins only exist once the map has a position.
