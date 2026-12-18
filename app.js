@@ -37,6 +37,13 @@ L.tileLayer("https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 
+// The Beltline: a wide pale wash with a darker stroke down the middle, like a brush line.
+// Its own pane sits under the pins and fades the line as one piece, so overlaps don't darken.
+map.createPane("beltline").style.zIndex = 450;
+for (const [className, weight] of [["beltline-wash", 14], ["beltline-line", 3]]) {
+  L.polyline(BELTLINE, { pane: "beltline", className, weight, interactive: false, lineCap: "round", lineJoin: "round" }).addTo(map);
+}
+
 const markers = new Map(SHOPS.map((shop) => [shop, createMarker(shop)]));
 
 function createMarker(shop) {

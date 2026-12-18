@@ -113,6 +113,10 @@ button[type="reset"] { background: var(--highlight); cursor: pointer; }
 
 /* --- Map (overrides Leaflet's styles) --- */
 
+.leaflet-beltline-pane { opacity: .75; }
+.beltline-wash { stroke: #7cc488; filter: url("#brush"); }
+.beltline-line { stroke: #4e9a68; filter: url("#brush"); }
+
 .pin img { width: 40px; height: 40px; }
 /* Pins are smaller until you zoom in, so they overlap less. */
 .leaflet-container:not(.show-labels) .pin img { transform: scale(.7); transform-origin: bottom; }

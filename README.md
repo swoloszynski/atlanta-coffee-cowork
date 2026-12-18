@@ -4,6 +4,7 @@ A static map of Atlanta coffee shops, with personal notes and filters. No build 
 
 - `shops.js`: the shops.
 - `fields.js`: the fields you can fill in and filter by.
+- `beltline.js`: the Beltline's trails, drawn on the map.
 - `app.js`: draws the map, filters and list.
 - `index.html`, `style.css`: page structure and styling.
 - `photos/`: shop photos.
