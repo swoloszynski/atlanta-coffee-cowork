@@ -754,6 +754,45 @@ const SHOPS = [
     "membership": "No"
   },
   {
+    "name": "Java Lords",
+    "address": "1105 Euclid Ave NE, Atlanta, GA 30307",
+    "lat": 33.76381,
+    "lng": -84.35093,
+    "hours": {
+      "mon": "7am-2am",
+      "tue": "7am-2am",
+      "wed": "7am-2am",
+      "thu": "7am-2am",
+      "fri": "7am-2am",
+      "sat": "8am-2am",
+      "sun": "8am-12am"
+    },
+    "neighborhood": "Little Five Points",
+    "status": "To visit - not vetted",
+    "vibes": null,
+    "lighting": null,
+    "plants": null,
+    "wifi": null,
+    "outlets": null,
+    "busy": null,
+    "seating": null,
+    "layout": null,
+    "caffeineFree": null,
+    "boba": "No",
+    "food": null,
+    "price": null,
+    "parking": null,
+    "bike": "On Beltline",
+    "notes": "",
+    "photo": null,
+    "minutes": {
+      "drive": 12,
+      "bike": 34,
+      "beltline": 52
+    },
+    "membership": "No"
+  },
+  {
     "name": "Joe's Coffeehouse, EAV",
     "address": "510 Flat Shoals Ave SE, Atlanta, GA 30316",
     "lat": 33.74037,
