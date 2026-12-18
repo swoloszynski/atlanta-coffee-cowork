@@ -369,5 +369,6 @@ window.addEventListener("hashchange", () => showList(listFromAddress()));
 render();
 
 // Runs last: the list must be on the page before the map's size is final.
-map.fitBounds(SHOPS.map((shop) => [shop.lat, shop.lng]), { padding: [50, 50], maxZoom: 15 });
+// Starts on the Beltline loop, where most shops are, so outliers like Hapeville don't pull the view away.
+map.fitBounds(BELTLINE.flat(), { padding: [20, 20] });
 updatePins(); // The pins only exist once the map has a position.
