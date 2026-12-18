@@ -46,6 +46,35 @@ body {
 }
 .title-bar::before { background: linear-gradient(95deg, var(--title), #c3c0e6); }
 
+#shops .title-bar { display: flex; align-items: center; gap: 8px; }
+#shops h1 { flex: 1; margin: 0; font: inherit; }
+#open-about {
+  padding: 0 8px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--wobbly);
+  color: inherit;
+  font: 16px/1.4 "Patrick Hand", cursive;
+  cursor: pointer;
+}
+
+/* --- About: a window in the middle on desktop, a panel from the bottom on phones --- */
+
+#about {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 100px);
+  margin: auto;
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+#about[open] { display: flex; flex-direction: column; }
+#about::backdrop { background: rgba(61, 58, 99, .25); }
+#about p { margin: 0 0 10px; }
+#about a { color: var(--link); }
+
 aside { width: 330px; display: flex; flex-direction: column; }
 .window-body { flex: 1; min-height: 0; padding: 12px 8px; overflow-y: auto; }
 .status-bar { margin: 0; padding: 6px 8px 0; border-top: 2px dotted var(--line); color: var(--ink-soft); }
@@ -194,9 +223,9 @@ button[type="reset"] { background: var(--highlight); cursor: pointer; }
 /* --- Shop details --- */
 
 aside[hidden] { display: none; }
-#details .title-bar { display: flex; align-items: center; gap: 8px; padding-right: 6px; }
-#details h2 { flex: 1; margin: 0; font: 24px/1.2 "Caveat Brush", cursive; }
-#close-details { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+#details .title-bar, #about .title-bar { display: flex; align-items: center; gap: 8px; padding-right: 6px; }
+#details h2, #about h2 { flex: 1; margin: 0; font: 24px/1.2 "Caveat Brush", cursive; }
+#close-details, #close-about { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
 #details a { color: var(--link); }
 #details .soft, #details dt { color: var(--ink-soft); }
 #details .open { color: #2f7350; }
@@ -232,6 +261,7 @@ aside[hidden] { display: none; }
   body { flex-direction: column; padding: 10px; gap: 10px; }
   aside { width: 100%; height: 45%; }
   #details { height: 62%; }
+  #about { width: 100%; max-width: none; max-height: 80dvh; margin: auto 0 0; }
   #list-chips button { padding: 0 8px; font-size: 16px; }
   .leaflet-container .leaflet-bar { margin-bottom: 38px; } /* Clears the credits. */
 }

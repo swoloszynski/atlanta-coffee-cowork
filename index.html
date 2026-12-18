@@ -12,7 +12,10 @@
 </head>
 <body>
   <aside id="shops" class="window">
-    <h1 class="title-bar">Atlanta Coffee Cowork</h1>
+    <div class="title-bar">
+      <h1>Atlanta Coffee Cowork</h1>
+      <button id="open-about" aria-haspopup="dialog">About</button>
+    </div>
     <div class="window-body">
       <div id="list-chips" role="group" aria-label="Lists"></div>
       <details id="filter-panel">
@@ -70,6 +73,19 @@
     </div>
     <div id="details-body" class="window-body"></div>
   </aside>
+
+  <dialog id="about" class="window" aria-labelledby="about-title">
+    <div class="title-bar">
+      <h2 id="about-title">About</h2>
+      <button id="close-about" aria-label="Close">&times;</button>
+    </div>
+    <div class="window-body">
+      <p>Hi there! I'm Sam and I love taking my laptop to coffee shops to work on my projects. I made this map so I could set my own custom criteria.</p>
+      <p>I focus better when the vibes of the environment fit me well: tables in nooks, plants, natural light, artsy or cozy aesthetic. I also don't drink caffeine but I love a decaf latte or boba, and sometimes want a bite to eat! And if the weather's nice, I'd prefer to bike from my home in Westview and sit outside. And of course, I need the place to be open when I want to work, which is often from the afternoon into the evening.</p>
+      <p>And so, here's my ever-evolving list of my favorite coffee coworking spots in Atlanta. &lt;3</p>
+      <p><a href="https://samdw.org">samdw.org</a></p>
+    </div>
+  </dialog>
 
   <!-- Makes straight edges wobble like brush strokes. Used in style.css. -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">

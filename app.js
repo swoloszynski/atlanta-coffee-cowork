@@ -153,7 +153,21 @@ function closeDetails() {
 }
 
 closeButton.onclick = closeDetails;
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDetails(); });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !about.open) closeDetails(); // With About open, Escape only closes that.
+});
+
+// --- About ---
+
+const about = document.getElementById("about");
+document.getElementById("open-about").onclick = () => about.showModal();
+document.getElementById("close-about").onclick = () => about.close();
+// A click outside the window closes it.
+about.addEventListener("click", (event) => {
+  const box = about.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) about.close();
+});
 
 // The selected pin is bigger, in front, and always shows its name.
 function highlightPin(shop, on) {
