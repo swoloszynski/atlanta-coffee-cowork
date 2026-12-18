@@ -179,5 +179,77 @@ const LISTS = [
         "note": ""
       }
     ]
+  },
+  {
+    "title": "Best late night",
+    "description": "",
+    "shops": [
+      {
+        "name": "Haraz Coffee House",
+        "note": ""
+      },
+      {
+        "name": "Queen Tea, Midtown",
+        "note": ""
+      },
+      {
+        "name": "Momonoki",
+        "note": ""
+      },
+      {
+        "name": "Stereo",
+        "note": ""
+      },
+      {
+        "name": "Parkgrounds",
+        "note": ""
+      },
+      {
+        "name": "Saint Nobody's Coffee & Vinyl",
+        "note": ""
+      },
+      {
+        "name": "Daily Dose Coffee",
+        "note": ""
+      },
+      {
+        "name": "Land of a Thousand Hills, Peachtree St",
+        "note": ""
+      },
+      {
+        "name": "Opo Coffee",
+        "note": ""
+      },
+      {
+        "name": "Java Lords",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Best very late night",
+    "description": "",
+    "shops": [
+      {
+        "name": "Haraz Coffee House",
+        "note": ""
+      },
+      {
+        "name": "Momonoki",
+        "note": ""
+      },
+      {
+        "name": "Queen Tea, Midtown",
+        "note": ""
+      },
+      {
+        "name": "Stereo",
+        "note": ""
+      },
+      {
+        "name": "Java Lords",
+        "note": ""
+      }
+    ]
   }
 ];
