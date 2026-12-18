@@ -14,8 +14,9 @@
   <aside id="shops" class="window">
     <h1 class="title-bar">Atlanta Coffee Cowork</h1>
     <div class="window-body">
+      <div id="list-chips" role="group" aria-label="Lists"></div>
       <details id="filter-panel">
-        <summary>Filters</summary>
+        <summary>Filters <span id="filter-count" hidden></span></summary>
         <form id="filters">
           <label>Search names and notes <input type="search" name="search"></label>
           <label>Hours
@@ -54,6 +55,7 @@
           <button type="reset">Clear filters</button>
         </form>
       </details>
+      <p id="list-description" hidden></p>
       <ul id="list"></ul>
     </div>
     <p id="count" class="status-bar" aria-live="polite"></p>
@@ -82,6 +84,7 @@
   <script src="fields.js"></script>
   <script src="shops.js"></script>
   <script src="beltline.js"></script>
+  <script src="lists.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

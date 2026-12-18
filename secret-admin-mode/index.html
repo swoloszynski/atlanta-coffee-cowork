@@ -14,11 +14,16 @@
     <h1>Coffee map admin</h1>
     <p id="message" aria-live="polite"></p>
     <button id="download" class="primary">Download shops.js</button>
+    <button id="download-lists" class="primary">Download lists.js</button>
     <button id="discard">Discard changes</button>
     <a href="../">View the published map</a>
   </header>
 
   <nav>
+    <div class="tabs" role="group" aria-label="Edit">
+      <button id="show-shops">Shops</button>
+      <button id="show-lists">Lists</button>
+    </div>
     <button id="add" class="primary">Add a shop</button>
     <ul id="list"></ul>
   </nav>
@@ -29,6 +34,7 @@
 
   <script src="../fields.js"></script>
   <script src="../shops.js"></script>
+  <script src="../lists.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

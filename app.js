@@ -24,6 +24,44 @@ function statusClass(shop) {
   return { [FAVORITE]: "favorite", [TO_VISIT]: "to-visit" }[shop.status] ?? "";
 }
 
+// --- Lists ---
+
+// A list's address on the page, like #best-vibes.
+const slug = (title) => title.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// The lists that have shops, with each name swapped for its shop.
+const lists = LISTS.map(({ title, description, shops }) => ({
+  id: slug(title),
+  title,
+  description,
+  entries: shops.flatMap(({ name, note }) => {
+    const shop = SHOPS.find((other) => other.name === name);
+    if (!shop) console.warn(`The list "${title}" names a shop that isn't in shops.js: ${name}`);
+    return shop ? [{ shop, note }] : [];
+  }),
+})).filter(({ entries }) => entries.length > 0);
+
+let currentList = null; // The chosen list, or null for all shops.
+
+const entryFor = (shop) => currentList?.entries.find((entry) => entry.shop === shop);
+const numberOf = (shop) => currentList ? currentList.entries.findIndex((entry) => entry.shop === shop) + 1 : 0;
+
+function showList(list) {
+  currentList = list;
+  history.replaceState(null, "", list ? `#${list.id}` : location.pathname + location.search);
+  render();
+}
+
+// One button per list. "All shops" comes first.
+const chips = document.getElementById("list-chips");
+for (const list of [null, ...lists]) {
+  const chip = document.createElement("button");
+  chip.textContent = list ? list.title : "All shops";
+  chip.onclick = () => showList(list);
+  chip.list = list;
+  chips.append(chip);
+}
+
 // --- Map ---
 
 const map = L.map("map");
@@ -56,7 +94,7 @@ function createMarker(shop) {
     iconAnchor: [20, 40],
   });
   const restingZIndex = isFavorite ? 1000 : 0; // Favorites go in front.
-  return L.marker([shop.lat, shop.lng], { icon, title: shop.name, alt: shop.name, zIndexOffset: restingZIndex, restingZIndex })
+  return L.marker([shop.lat, shop.lng], { icon, title: shop.name, alt: shop.name, zIndexOffset: restingZIndex, restingZIndex, favoriteZIndex: restingZIndex })
     .on("click", () => {
       openDetails(shop);
       map.panInside([shop.lat, shop.lng], { padding: [60, 60] }); // In case the pane covered the pin.
@@ -64,11 +102,21 @@ function createMarker(shop) {
     .bindTooltip(escapeHtml(shop.name), { permanent: true, direction: "bottom", className: "shop-label" });
 }
 
-// Pins are gray while their shop is closed.
-function updateClosedPins() {
-  for (const [shop, marker] of markers) marker.getElement()?.classList.toggle("closed-now", !isOpenNow(shop));
+// Pins are gray while their shop is closed. With a list chosen, its pins are numbered and the rest fade.
+function updatePins() {
+  for (const [shop, marker] of markers) {
+    const element = marker.getElement();
+    if (!element) continue;
+    const number = numberOf(shop);
+    element.classList.toggle("closed-now", !isOpenNow(shop));
+    element.classList.toggle("faded", Boolean(currentList) && !number);
+    if (number) element.dataset.number = number;
+    else delete element.dataset.number;
+    marker.options.restingZIndex = number ? 1500 - number : currentList ? -1000 : marker.options.favoriteZIndex;
+    if (shop !== selected) marker.setZIndexOffset(marker.options.restingZIndex);
+  }
 }
-setInterval(updateClosedPins, 60_000); // Shops open and close while the page is up.
+setInterval(updatePins, 60_000); // Shops open and close while the page is up.
 
 // Name labels only fit once you zoom in. Before that, hover or tap a pin to see its name.
 map.on("zoomend", () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 15));
@@ -126,6 +174,8 @@ function summaryHtml(shop) {
     <a href="${directions}" target="_blank" rel="noopener">Open in Google Maps</a>
     <div><b class="${isOpenNow(shop) ? "open" : "closed"}">${isOpenNow(shop) ? "Open now" : "Closed now"}</b>
       ${hours === "12am-12am" ? "24 hours" : hours ? `Today ${hours}` : "Closed today"}</div>
+    ${entryFor(shop) ? `<div class="soft">#${numberOf(shop)} in ${escapeHtml(currentList.title)}</div>` : ""}
+    ${entryFor(shop)?.note ? `<p>${escapeHtml(entryFor(shop).note)}</p>` : ""}
     ${shop.notes ? `<p>${escapeHtml(shop.notes)}</p>` : ""}`;
 }
 
@@ -240,25 +290,52 @@ function render() {
     document.getElementById(`chosen-${key}`).textContent = tickedOptions(key).join(", ") || "any";
   }
 
-  const visible = SHOPS.filter(matches);
-  count.textContent = visible.length
-    ? `${visible.length} of ${SHOPS.length} shops`
-    : 'No matches. Try ticking "Unknown" too.';
+  const filterCount = document.getElementById("filter-count");
+  filterCount.textContent = `${activeFilterCount()} on`;
+  filterCount.hidden = activeFilterCount() === 0;
+
+  for (const chip of chips.children) chip.setAttribute("aria-pressed", chip.list === currentList);
+  // The chosen button names the list, so only its description shows here.
+  const description = document.getElementById("list-description");
+  description.textContent = currentList?.description ?? "";
+  description.hidden = !description.textContent;
+
+  const matching = SHOPS.filter(matches);
+  const pool = currentList ? currentList.entries.map(({ shop }) => shop) : SHOPS;
+  const visible = pool.filter((shop) => matching.includes(shop));
+  if (visible.length) {
+    count.textContent = currentList
+      ? `${visible.length} of ${pool.length} in this list`
+      : `${visible.length} of ${SHOPS.length} shops`;
+  } else {
+    count.textContent = activeFilterCount() ? 'No matches. Try clearing a filter, or ticking "Unknown".' : "No shops yet.";
+  }
   if (selected && !visible.includes(selected)) closeDetails();
   list.replaceChildren(...visible.map(listItem));
+  // Shops outside the chosen list still show, faded, so you can see what else is nearby.
   for (const [shop, marker] of markers) {
-    if (visible.includes(shop)) marker.addTo(map);
+    if (matching.includes(shop)) marker.addTo(map);
     else marker.remove();
   }
-  updateClosedPins();
+  updatePins();
+}
+
+// Filters that are narrowing the shops, for the count on the collapsed filter panel.
+function activeFilterCount() {
+  const { search, open, miles } = filters.elements;
+  return [search.value.trim(), open.value, miles.value].filter(Boolean).length +
+    FIELDS.filter(({ key }) => tickedOptions(key).length > 0).length;
 }
 
 function listItem(shop) {
   const item = document.createElement("li");
   const button = document.createElement("button");
   button.className = statusClass(shop);
-  button.innerHTML = `<strong>${escapeHtml(shop.name)}</strong>
-    <span>${escapeHtml(shop.neighborhood ?? "Unknown area")}, ${milesFromWestview(shop).toFixed(1)} mi</span>`;
+  const number = numberOf(shop);
+  const note = entryFor(shop)?.note;
+  button.innerHTML = `${number ? `<b class="number">${number}</b>` : ""}<strong>${escapeHtml(shop.name)}</strong>
+    <span>${escapeHtml(shop.neighborhood ?? "Unknown area")}, ${milesFromWestview(shop).toFixed(1)} mi</span>
+    ${note ? `<span class="note">${escapeHtml(note)}</span>` : ""}`;
   button.onclick = () => {
     openDetails(shop); // First, because it changes the map's size.
     map.setView([shop.lat, shop.lng], 15);
@@ -271,8 +348,12 @@ filters.addEventListener("input", render);
 filters.addEventListener("submit", (event) => event.preventDefault()); // Enter would reload the page.
 filters.addEventListener("reset", () => setTimeout(render)); // Wait for the form to clear first.
 
+// A link like #best-vibes opens that list.
+const listFromAddress = () => lists.find(({ id }) => id === location.hash.slice(1)) ?? null;
+currentList = listFromAddress();
+window.addEventListener("hashchange", () => showList(listFromAddress()));
 render();
 
 // Runs last: the list must be on the page before the map's size is final.
 map.fitBounds(SHOPS.map((shop) => [shop.lat, shop.lng]), { padding: [50, 50], maxZoom: 15 });
-updateClosedPins(); // The pins only exist once the map has a position.
+updatePins(); // The pins only exist once the map has a position.

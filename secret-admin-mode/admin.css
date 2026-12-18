@@ -47,9 +47,9 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--link); }
 
 /* A soft tint on anything still missing. Single blank days mean closed, so hours only count when all are blank. */
-fieldset:not(.hours) input:placeholder-shown,
+fieldset:not(.hours) input:not(.optional):placeholder-shown,
 .hours:not(:has(input:not(:placeholder-shown))) input,
-textarea:placeholder-shown,
+textarea:not(.optional):placeholder-shown,
 select:has(.unknown:checked),
 .checkboxes:not(:has(:checked)) { background: #fff1cc; border-color: #dcc48a; }
 .checkboxes { padding: 4px 8px; border-radius: 8px; }
@@ -58,6 +58,15 @@ fieldset input:invalid { border-color: #c0392b; background: #fdecea; }
 
 nav { padding: 16px; overflow-y: auto; border-right: 2px dotted var(--line); }
 nav .primary { width: 100%; }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.tabs button { flex: 1; }
+.tabs [aria-pressed="true"] { background: var(--highlight); border-color: var(--ink-soft); }
+[hidden] { display: none; }
+
+.list-shops { grid-template-columns: 1fr; }
+.list-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto auto; align-items: center; gap: 6px; }
+.list-row button { padding: 4px 10px; }
+.list-row button:disabled { opacity: .35; cursor: default; }
 #list { margin: 12px 0 0; padding: 0; list-style: none; }
 #list button { width: 100%; border: 0; border-radius: 0; border-bottom: 2px dotted var(--line); background: none; text-align: left; }
 #list button.selected, #list button:hover { background: var(--highlight); }
@@ -105,4 +114,6 @@ small { color: var(--ink-soft); font-size: 15px; }
   body { display: block; height: auto; }
   nav { border: 0; }
   #list { max-height: 260px; overflow-y: auto; border: 2px solid var(--line); border-radius: 10px; }
+  .list-row { grid-template-columns: 1fr auto auto auto; }
+  .list-row input { grid-column: 1 / -1; grid-row: 2; }
 }
